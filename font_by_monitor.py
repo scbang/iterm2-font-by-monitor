@@ -2,7 +2,7 @@
 import asyncio, subprocess, json, os, sys, time
 import iterm2
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 # 자기 자신 파일이 바뀌면 재시작(execv). 외부 실행은 iterm2 패키지/쿠키 못 찾음 →
 # iTerm2가 띄운 이 프로세스가 env 물려받아 재접속하는 게 유일하게 신뢰됨.

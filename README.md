@@ -6,15 +6,16 @@ An iTerm2 Python API script that changes the font size when you move a window to
 
 ## Install
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/scbang/iterm2-font-by-monitor/main/install.sh | sh
+```
+
+Or clone the repository and run `./install.sh`. Then:
+
 1. In iTerm2, turn on Settings → General → Magic → Enable Python API.
-2. Copy the script to the AutoLaunch folder.
+2. Restart iTerm2. Install the Python runtime if it asks.
 
-   ```sh
-   dir="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch"
-   mkdir -p "$dir" && cp font_by_monitor.py "$dir/"
-   ```
-
-3. Restart iTerm2. Install the Python runtime if it asks.
+Run the same command again to update. To remove it, run `./install.sh --uninstall`, or add `-s -- --uninstall` after `sh` in the command above.
 
 ## Settings
 

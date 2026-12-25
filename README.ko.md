@@ -4,15 +4,16 @@ iTerm2 창을 다른 모니터로 옮기면 그 모니터에 맞는 글꼴 크�
 
 ## 설치
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/scbang/iterm2-font-by-monitor/main/install.sh | sh
+```
+
+저장소를 내려받아 `./install.sh`를 실행해도 된다. 그다음:
+
 1. iTerm2의 Settings → General → Magic에서 Enable Python API를 켠다.
-2. 스크립트를 자동 실행 폴더에 넣는다.
+2. iTerm2를 다시 시작한다. Python 런타임을 설치하라는 안내가 나오면 설치한다.
 
-   ```sh
-   dir="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch"
-   mkdir -p "$dir" && cp font_by_monitor.py "$dir/"
-   ```
-
-3. iTerm2를 다시 시작한다. Python 런타임을 설치하라는 안내가 나오면 설치한다.
+업데이트할 때도 같은 명령을 실행한다. 지울 때는 `./install.sh --uninstall`을 실행하거나, 위 명령의 `sh` 뒤에 `-s -- --uninstall`을 붙인다.
 
 ## 설정
 

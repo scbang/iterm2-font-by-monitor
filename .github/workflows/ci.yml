@@ -19,6 +19,14 @@ jobs:
       - run: scripts/release-info.sh version
       - run: python -m json.tool config.example.json
       - run: python test_font_by_monitor.py
+      - name: Install and uninstall
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          target="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch/font_by_monitor.py"
+          ./install.sh
+          cmp font_by_monitor.py "$target"
+          ./install.sh --uninstall
+          test ! -e "$target"
 
   release:
     needs: test
@@ -39,4 +47,4 @@ jobs:
             exit 0
           fi
           scripts/release-info.sh notes > "$RUNNER_TEMP/notes.md"
-          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" font_by_monitor.py --target "$GITHUB_SHA" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"

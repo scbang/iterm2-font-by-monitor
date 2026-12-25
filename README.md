@@ -24,7 +24,13 @@ Without settings, the size depends on the monitor's resolution. To choose sizes 
 mkdir -p ~/.config && cp config.example.json ~/.config/iterm2-font-by-monitor.json
 ```
 
-Monitor names are written to `font_by_monitor.log` next to the script. The name of the built-in display depends on the macOS language. Two monitors with the same name are told apart as `name#number`. Log messages are in Korean.
+You can also do it inside iTerm2: set the size with `⌘+` and `⌘-`, right-click the terminal and choose **Save Font Size for This Monitor**. Other windows on that monitor follow immediately.
+
+Monitor names are written to `font_by_monitor.log` next to the script. The name of the built-in display depends on the macOS language. Two monitors with the same name are told apart as `name#number`.
+
+## Language
+
+Menus and log messages follow the macOS language, in English or Korean. To switch, right-click the terminal and choose **모니터별 글꼴: 한국어로 바꾸기** or **Font by Monitor: Switch to English**, or set `"language"` to `"en"` or `"ko"` in the settings file.
 
 ## License
 

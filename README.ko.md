@@ -22,7 +22,13 @@ iTerm2 창을 다른 모니터로 옮기면 그 모니터에 맞는 글꼴 크�
 mkdir -p ~/.config && cp config.example.json ~/.config/iterm2-font-by-monitor.json
 ```
 
+iTerm2 안에서도 정할 수 있다. `⌘+`와 `⌘-`로 크기를 맞춘 뒤 터미널을 우클릭하고 **이 모니터의 글꼴 크기로 저장**을 누른다. 같은 모니터의 다른 창에도 바로 적용된다.
+
 모니터 이름은 스크립트 옆의 `font_by_monitor.log`에 찍힌다. macOS 언어에 따라 내장 디스플레이 이름이 다르다. 이름이 같은 모니터가 두 대면 `이름#번호`로 구분한다.
+
+## 언어
+
+메뉴와 로그는 macOS 언어를 따르며 한국어와 영어를 지원한다. 바꾸려면 터미널을 우클릭하고 **Font by Monitor: Switch to English** 또는 **모니터별 글꼴: 한국어로 바꾸기**를 누른다. 설정 파일의 `"language"`에 `"ko"`나 `"en"`을 적어도 된다.
 
 ## 테스트
 

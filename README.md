@@ -1,39 +1,31 @@
 # iterm2-font-by-monitor
 
-iTerm2 창을 다른 모니터로 옮기면 그 모니터에 맞는 글꼴 크기로 자동으로 바꾸는 스크립트다. 글꼴 종류와 창 크기는 그대로 두고, 탭과 분할 창마다 따로 적용한다.
+[한국어](README.ko.md)
 
-## 설치
+An iTerm2 Python API script that changes the font size when you move a window to another monitor. It keeps the font family and the window size, and handles each tab and split pane separately.
 
-1. iTerm2의 Settings → General → Magic에서 Enable Python API를 켠다.
-2. 스크립트를 자동 실행 폴더에 넣는다.
+## Install
+
+1. In iTerm2, turn on Settings → General → Magic → Enable Python API.
+2. Copy the script to the AutoLaunch folder.
 
    ```sh
    dir="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch"
    mkdir -p "$dir" && cp font_by_monitor.py "$dir/"
    ```
 
-3. iTerm2를 다시 시작한다. Python 런타임을 설치하라는 안내가 나오면 설치한다.
+3. Restart iTerm2. Install the Python runtime if it asks.
 
-## 설정
+## Settings
 
-설정이 없으면 모니터 해상도로 크기를 정한다. 직접 정하려면 `~/.config/iterm2-font-by-monitor.json`을 만든다. 저장하면 바로 반영된다.
+Without settings, the size depends on the monitor's resolution. To choose sizes yourself, create `~/.config/iterm2-font-by-monitor.json`. Changes apply as soon as you save.
 
 ```sh
 mkdir -p ~/.config && cp config.example.json ~/.config/iterm2-font-by-monitor.json
 ```
 
-모니터 이름은 스크립트 옆의 `font_by_monitor.log`에 찍힌다. macOS 언어에 따라 내장 디스플레이 이름이 다르다. 이름이 같은 모니터가 두 대면 `이름#번호`로 구분한다.
+Monitor names are written to `font_by_monitor.log` next to the script. The name of the built-in display depends on the macOS language. Two monitors with the same name are told apart as `name#number`. Log messages are in Korean.
 
-## 테스트
-
-```sh
-python3 test_font_by_monitor.py
-```
-
-## 버전과 릴리스
-
-버전은 `font_by_monitor.py`에 적는다. 새 버전을 낼 때는 이 값을 올리고 `CHANGELOG.md`에 같은 버전의 항목을 쓴다. `main`에 올라가 CI를 통과하면 태그와 GitHub Release가 자동으로 만들어진다.
-
-## 라이선스
+## License
 
 [MIT](LICENSE)

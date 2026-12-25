@@ -29,3 +29,7 @@ mkdir -p ~/.config && cp config.example.json ~/.config/iterm2-font-by-monitor.js
 ```sh
 python3 test_font_by_monitor.py
 ```
+
+## 라이선스
+
+[MIT](LICENSE)

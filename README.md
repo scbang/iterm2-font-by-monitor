@@ -30,6 +30,10 @@ mkdir -p ~/.config && cp config.example.json ~/.config/iterm2-font-by-monitor.js
 python3 test_font_by_monitor.py
 ```
 
+## 버전과 릴리스
+
+버전은 `font_by_monitor.py`에 적는다. 새 버전을 낼 때는 이 값을 올리고 `CHANGELOG.md`에 같은 버전의 항목을 쓴다. `main`에 올라가 CI를 통과하면 태그와 GitHub Release가 자동으로 만들어진다.
+
 ## 라이선스
 
 [MIT](LICENSE)

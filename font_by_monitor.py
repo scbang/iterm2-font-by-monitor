@@ -2,6 +2,8 @@
 import asyncio, subprocess, json, os, sys, time
 import iterm2
 
+__version__ = "1.0.0"
+
 # 자기 자신 파일이 바뀌면 재시작(execv). 외부 실행은 iterm2 패키지/쿠키 못 찾음 →
 # iTerm2가 띄운 이 프로세스가 env 물려받아 재접속하는 게 유일하게 신뢰됨.
 # 수동 재시작 = 이 파일을 touch.
@@ -158,6 +160,7 @@ async def main(connection):
     last = {}
     warned = set()   # 미등록 모니터 key 중복 경고 방지
     open(_LOG, "w").close()                      # 시작 시 로그 비움
+    log(f"font_by_monitor {__version__}")
     last_clear = time.monotonic()
     while True:
         if os.path.getmtime(_SELF) != _MTIME or _mtime(CONFIG) != _CONFIG_MTIME:   # 파일 바뀌면 재시작
